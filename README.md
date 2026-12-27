@@ -60,7 +60,7 @@ B.Tech Electronics & Communication Engineering student with project-based experi
    Engineered a real-time health monitoring prototype leveraging ESP32 & Firebase, which was tested with 5 beta users, while also decreasing data synchronisation latency to below 2 seconds.
 
 2. **Home Automation System using ESP8266 & Blynk**  
-   Modelled a Wi-Fi-based automation system to control 4 household appliances via smartphone using the Blynk app and ESP8266, improving user convenience by 90%.
+   Modelled a Wi-Fi-based automation system to control 4 household appliances via smartphone using the Blynk app and ESP8266.
 
 3. **Smart Notice Board using ESP32 & Firebase**  
    Developed a cloud-enabled notice board with real-time updates accessible worldwide, enabling remote posting of notices.
@@ -69,13 +69,13 @@ B.Tech Electronics & Communication Engineering student with project-based experi
    Built a real-time temperature logger using a DHT11 sensor and ThinkSpeak, updating data every 15 seconds for continuous monitoring.
 
 5. **UART Communication Between Two ESP8266 Modules**  
-   Implemented reliable UART communication with 9600 baud rates between 2 ESP8266 modules to exchange sensor data with <1% packet loss.
+   Implemented reliable UART communication with 9600 baud rates between 2 ESP8266 modules to exchange sensor data.
 
 6. **Weather Monitoring with Arduino Uno**  
    Integrated 3 environmental sensors (DHT11, LDR, BMP180) to display temperature, light, and pressure with ±2°C accuracy.
 
 7. **RFID-Based Automatic Attendance System with PLX-DAQ**  
-   Automated attendance logging for 30+ users using RFID and PLX-DAQ Excel, reducing manual effort by 90%.
+   Automated attendance logging for 30+ users using RFID and PLX-DAQ Excel.
 
 8. **AC to DC Power Supply – PCB Design**  
    Designed and fabricated a PCB-based 220V AC to 5V DC converter, achieving stable output with <2% ripple.
@@ -112,7 +112,7 @@ B.Tech Electronics & Communication Engineering student with project-based experi
 
 - **Arduino and Arduino IDE**  
   Internshala | February – March 2024  
-  Built 3+ real-time automation projects using Arduino UNO and sensors with >95% accuracy.
+  Built 3+ real-time automation projects using Arduino UNO and sensors.
 
 ---
 
