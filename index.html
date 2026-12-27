@@ -1,385 +1,174 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vinit Sharma - Portfolio</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts - Poppins -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        body {
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-            background-attachment: fixed;
-            min-height: 100vh;
-            font-family: 'Poppins', sans-serif;
-            color: #f1f5f9;
-            overflow-x: hidden;
-        }
-        .section {
-            animation: fadeIn 1s ease-out forwards;
-            opacity: 0;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .hover-scale-card {
-            transition: transform 0.4s ease, box-shadow 0.4s ease, background-color 0.4s ease;
-        }
-        .hover-scale-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-            background-color: #334155;
-        }
-        .download-btn {
-            background: linear-gradient(90deg, #10b981 0%, #06b6d4 100%);
-            border: 2px solid transparent;
-            transition: all 0.4s ease-in-out;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
-        }
-        .download-btn:hover {
-            background: linear-gradient(90deg, #06b6d4 0%, #10b981 100%);
-            transform: translateY(-4px) scale(1.05);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
-            border-color: #22d3ee;
-        }
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #1e293b;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: linear-gradient(180deg, #22d3ee, #10b981);
-            border-radius: 12px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: linear-gradient(180deg, #10b981, #22d3ee);
-        }
-        html {
-            scroll-behavior: smooth;
-        }
-        .nav-link {
-            position: relative;
-            transition: color 0.3s ease;
-        }
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: -4px;
-            left: 0;
-            background-color: #22d3ee;
-            transition: width 0.3s ease;
-        }
-        .nav-link:hover::after {
-            width: 100%;
-        }
-        /* Mobile Navigation */
-        #nav-toggle {
-            display: none;
-        }
-        #nav-menu {
-            transition: all 0.3s ease-in-out;
-        }
-        #nav-toggle:checked ~ #nav-menu {
-            display: block;
-        }
-        @media (max-width: 768px) {
-            #nav-menu {
-                display: none;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                right: 0;
-                background: #1e293b;
-                padding: 1rem;
-                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
-            }
-            .nav-link {
-                display: block;
-                padding: 0.5rem 0;
-            }
-        }
-        /* Responsive Typography */
-        @media (max-width: 640px) {
-            h1 {
-                font-size: 2.5rem;
-            }
-            h2 {
-                font-size: 1.75rem;
-            }
-            h3 {
-                font-size: 1.25rem;
-            }
-            p, li {
-                font-size: 0.9rem;
-            }
-        }
-        /* Card Layout for Mobile */
-        @media (max-width: 640px) {
-            .project-card, .skill-card {
-                padding: 1rem;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vinit Sharma | Process Electronics Engineer</title>
+<meta name="description" content="Vinit Sharma, Process Electronics Engineer in smartphone manufacturing. Failure analysis, RCA, CAPA, and ESP32 projects.">
+<style>
+:root{--bg:#f7f8f5;--card:#ffffff;--ink:#17211c;--soft:#4d5a53;--line:#d9dfd9;--green:#0b6640;--on-green:#ffffff}
+@media (prefers-color-scheme:dark){:root{--bg:#111714;--card:#1a221e;--ink:#edf2ee;--soft:#aab8b0;--line:#2f3b35;--green:#6fd3a0;--on-green:#0c1a13}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--green)}
+a:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
+nav .wrap{display:flex;align-items:center;gap:22px;min-height:56px;overflow-x:auto}
+nav a{color:var(--soft);text-decoration:none;white-space:nowrap}
+nav a:hover{color:var(--green)}
+nav a.name{color:var(--ink);font-weight:700;margin-right:auto}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:44px;align-items:center;padding:64px 0}
+h1{font-size:clamp(2.3rem,6vw,3.6rem);line-height:1.08;margin:0 0 12px;letter-spacing:-.02em}
+.role{font-size:1.25rem;font-weight:600;color:var(--green);margin:0 0 16px}
+.hero p{margin:0 0 24px;max-width:56ch}
+.hero img{border-radius:10px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.links{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.btn{background:var(--green);color:var(--on-green);padding:11px 20px;border-radius:8px;text-decoration:none;font-weight:600}
+section{border-top:1px solid var(--line);padding:52px 0}
+h2{font-size:1.75rem;line-height:1.2;margin:0 0 26px}
+h3{font-size:1.2rem;line-height:1.35;margin:0 0 6px}
+.meta{color:var(--soft);margin:0 0 12px}
+ul{margin:0;padding-left:20px}
+li{margin:6px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.project{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.project img{aspect-ratio:16/10;object-fit:cover;object-position:left top;width:100%}
+.project div{padding:20px 22px 24px}
+.project p{margin:0 0 14px}
+.project a{margin-right:18px;font-weight:600}
+.more{margin-top:34px}
+.item+.item{margin-top:28px}
+.item p{margin:0 0 8px;max-width:72ch}
+dl{display:grid;grid-template-columns:200px 1fr;gap:12px 24px;margin:0}
+dt{font-weight:600}
+dd{margin:0;color:var(--soft)}
+footer{border-top:1px solid var(--line);padding:36px 0 52px}
+@media (max-width:760px){.hero,.two{grid-template-columns:1fr}.hero{padding:40px 0;gap:28px}dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:12px}nav a.name{display:none}nav .wrap{gap:16px;font-size:15px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
-<body class="antialiased">
-    <!-- Navigation Bar -->
-    <nav class="fixed top-0 left-0 w-full bg-slate-900/95 backdrop-blur-md shadow-lg z-50">
-        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
-            <a href="#" class="text-2xl font-bold text-cyan-400">Vinit Sharma</a>
-            <label for="nav-toggle" class="md:hidden cursor-pointer">
-                <svg class="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
-            </label>
-            <input type="checkbox" id="nav-toggle" class="hidden">
-            <div id="nav-menu" class="flex md:flex space-x-6 md:space-x-6 flex-col md:flex-row">
-                <a href="#summary" class="nav-link text-slate-300 hover:text-cyan-400">Summary</a>
-                <a href="#education" class="nav-link text-slate-300 hover:text-cyan-400">Education</a>
-                <a href="#skills" class="nav-link text-slate-300 hover:text-cyan-400">Skills</a>
-                <a href="#projects" class="nav-link text-slate-300 hover:text-cyan-400">Projects</a>
-                <a href="#achievements" class="nav-link text-slate-300 hover:text-cyan-400">Achievements</a>
-                <a href="#trainings" class="nav-link text-slate-300 hover:text-cyan-400">Trainings</a>
-                <a href="#certifications" class="nav-link text-slate-300 hover:text-cyan-400">Certifications</a>
-                <a href="#activities" class="nav-link text-slate-300 hover:text-cyan-400">Activities</a>
-                <a href="#languages" class="nav-link text-slate-300 hover:text-cyan-400">Languages</a>
-            </div>
+<body>
+<nav aria-label="Main"><div class="wrap">
+  <a class="name" href="#top">Vinit Sharma</a>
+  <a href="#work">Work</a><a href="#projects">Projects</a><a href="#patent">Patent &amp; paper</a><a href="#skills">Skills</a><a href="#education">Education</a>
+</div></nav>
+
+<main class="wrap" id="top">
+  <header class="hero">
+    <div>
+      <h1>Vinit Sharma</h1>
+      <p class="role">Process Electronics Engineer, smartphone manufacturing</p>
+      <p>I find out why electronics fail and help stop it happening again. My work covers defect analysis, PCBA troubleshooting, root cause analysis and test station support. I also build ESP32 projects, and I am a co-inventor on a granted Indian patent.</p>
+      <div class="links">
+        <a class="btn" href="Vinit_Sharma_Resume.pdf">Resume (PDF)</a>
+        <a href="mailto:sharmavinitstnl@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/sharmavinitstnl">LinkedIn</a>
+        <a href="https://github.com/sharmavinitstnl">GitHub</a>
+      </div>
+    </div>
+    <img src="images/health-monitor.jpg" alt="ESP32 health monitor on a breadboard with an OLED menu and sensors" width="1000" height="750">
+  </header>
+
+  <section id="work">
+    <h2>Work</h2>
+    <h3>Process Electronics Engineer</h3>
+    <p class="meta">Smartphone manufacturing, Greater Noida. February 2026 to present</p>
+    <ul>
+      <li>Analyse functional defects from assembly lines using log capture, X-ray and digital microscopy.</li>
+      <li>Identify root causes (RCA) and put corrective and preventive actions (CAPA) in place.</li>
+      <li>Troubleshoot automated functional test stations (FQC and OQC) to limit line downtime.</li>
+      <li>Track defects and yield in the manufacturing execution system (MES).</li>
+    </ul>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="two">
+      <article class="project">
+        <img src="images/health-dashboard.png" alt="Health dashboard with heart rate, SpO2 and temperature readings" width="1294" height="642">
+        <div>
+          <h3>ESP32 health monitor</h3>
+          <p>Measures heart rate, SpO₂ and temperature, shows them on an OLED and logs them to a live web dashboard through Firebase. Built during my NIT Delhi internship, June to July 2025. It led to an IEEE paper.</p>
+          <a href="https://sharmavinitstnl.github.io/ESPhealthdashboard/">Live dashboard</a><a href="https://github.com/sharmavinitstnl/ESPhealthdashboard">Code</a>
         </div>
-    </nav>
-
-    <!-- Header Section -->
-    <header class="text-white text-center pt-24 pb-16 px-4 bg-gradient-to-br from-cyan-900 via-slate-800 to-teal-900 shadow-2xl">
-        <div class="container mx-auto">
-            <!-- Profile Picture Placeholder -->
-            <!-- <img src="https://placehold.co/120x120/22d3ee/ffffff?text=VS" alt="Vinit Sharma" class="rounded-full mx-auto mb-6 border-4 border-cyan-400 shadow-xl w-24 h-24 md:w-32 md:h-32"> -->
-            <h1 class="text-4xl md:text-6xl font-extrabold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-teal-400">Vinit Sharma</h1>
-            <p class="text-lg md:text-xl font-light text-cyan-200 mb-8">Electronics & Communication Engineering | Embedded Systems & IoT Innovator</p>
-            <div class="flex flex-col md:flex-row justify-center gap-4 md:gap-6 text-base md:text-lg">
-                <a href="tel:+919467722353" class="nav-link text-cyan-300 hover:text-white flex items-center justify-center">
-                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" clip-rule="evenodd"></path></svg>
-                    +91-9467722353
-                </a>
-                <a href="mailto:sharmavinitstnl@gmail.com" class="nav-link text-cyan-300 hover:text-white flex items-center justify-center">
-                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path></svg>
-                    sharmavinitstnl@gmail.com
-                </a>
-                <a href="https://linkedin.com/in/sharmavinitstnl" target="_blank" rel="noopener noreferrer" class="nav-link text-cyan-300 hover:text-white flex items-center justify-center">
-                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0H5C2.24 0 0 2.24 0 5v14c0 2.76 2.24 5 5 5h14c2.76 0 5-2.24 5-5V5c0-2.76-2.24-5-5-5zM8 19H5V8h3v11zM6.5 6.73a1.5 1.5 0 110-3 1.5 1.5 0 010 3zM20 19h-3v-5.62c0-1.01-.02-2.31-1.41-2.31-1.41 0-1.63 1.1-1.63 2.24V19h-3V8h3v1.76h.04c.2-.36.68-.73 1.68-.73 1.8 0 3.19 1.18 3.19 3.64V19z"></path></svg>
-                    LinkedIn
-                </a>
-                <a href="Vinit_ECE_Resume.pdf" download class="download-btn text-white px-6 py-2 rounded-full font-semibold flex items-center justify-center">
-                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L10 11.586l1.293-1.293a1 1 0 111.414 1.414l-2 2a1 1 0 01-1.414 0l-2-2a1 1 0 010-1.414z" clip-rule="evenodd"></path><path fill-rule="evenodd" d="M10 3a1 1 0 011 1v7a1 1 0 11-2 0V4a1 1 0 011-1z" clip-rule="evenodd"></path></svg>
-                    Download Resume
-                </a>
-            </div>
+      </article>
+      <article class="project">
+        <img src="images/notice-board.jpg" alt="Back of the P10 LED panels during assembly" width="1156" height="867">
+        <div>
+          <h3>Smart notice board</h3>
+          <p>A Wi-Fi LED board for a campus. An authorised user types a notice on a web page, and the ESP32 scrolls it across three P10 panels. B.Tech minor project, built in a team of three.</p>
+          <a href="https://github.com/sharmavinitstnl/noticeboardgjust">Code and wiring</a>
         </div>
-    </header>
+      </article>
+    </div>
+    <div class="more">
+      <h3>Other builds</h3>
+      <ul>
+        <li><strong>Home automation:</strong> four appliances controlled from a phone with ESP8266 and Blynk.</li>
+        <li><strong>AC to DC power supply:</strong> 220 V AC to 5 V DC, designed and made as a PCB.</li>
+        <li><strong>RFID attendance:</strong> card scans logged straight to Excel with PLX-DAQ.</li>
+        <li><strong>Weather monitor:</strong> temperature, light and pressure on an Arduino Uno.</li>
+      </ul>
+    </div>
+  </section>
 
-    <main class="container mx-auto px-4 py-12">
-        <!-- Professional Summary Section -->
-        <section id="summary" class="section bg-slate-800/90 text-white p-6 md:p-8 rounded-2xl shadow-2xl mb-8 hover-scale-card">
-            <h2 class="text-3xl md:text-4xl font-bold text-cyan-400 mb-4 border-b-2 border-cyan-500 pb-2">Professional Summary</h2>
-            <p class="text-base md:text-lg leading-relaxed text-slate-200">
-                B.Tech Electronics & Communication Engineering student with project-based experience in embedded systems and IoT using ESP8266/ESP32. Proficient in microcontroller programming (AVR, PIC, ARM), PCB layout, and circuit simulation. Completed multiple automation and monitoring systems using Blynk, PLX-DAQ, and ThinkSpeak. Seeking an entry-level role in Embedded Systems or IoT development to apply hands-on skills in microcontroller integration and real-time data processing.
-            </p>
-        </section>
+  <section id="patent">
+    <h2>Patent and paper</h2>
+    <div class="item">
+      <h3>Indian Patent No. 585744, granted 30 March 2026</h3>
+      <p>Semiconductor Integrated Circuit Layout Design Embodied in a Microcontroller-Based Embedded System for Home Automation</p>
+      <p class="meta">Co-inventor, with Sahil Kumar, Mrs. Suman Dahiya and Dr. Sardul Singh Dhayal. Patentee: GJUS&amp;T, Hisar.</p>
+    </div>
+    <div class="item">
+      <h3>IEEE conference paper, TEMSMET 2025, NIT Delhi</h3>
+      <p>IoT-Based Portable Health Monitoring System Using ESP32 with Firebase Integration</p>
+      <p class="meta">Presented October 2025. <a href="https://ieeexplore.ieee.org/abstract/document/11467318">Read on IEEE Xplore</a>, DOI 10.1109/TEMSMET65536.2025.11467318</p>
+    </div>
+  </section>
 
-        <!-- Education Section -->
-        <section id="education" class="section bg-slate-800/90 text-white p-6 md:p-8 rounded-2xl shadow-2xl mb-8 hover-scale-card">
-            <h2 class="text-3xl md:text-4xl font-bold text-cyan-400 mb-4 border-b-2 border-cyan-500 pb-2">Education</h2>
-            <div class="space-y-6">
-                <div class="border-l-4 border-cyan-500 pl-4">
-                    <h3 class="text-xl md:text-2xl font-semibold text-white">B.Tech in Electronics & Communication Engineering</h3>
-                    <p class="text-slate-200">Guru Jambheshwar University of Science & Technology (GJUS&T), Hisar | Expected Graduation: June 2026</p>
-                </div>
-                <div class="border-l-4 border-cyan-500 pl-4">
-                    <h3 class="text-xl md:text-2xl font-semibold text-white">HS-CIT Certification in Information Technology</h3>
-                    <p class="text-slate-200">Haryana Board of School Education & HKCL | Awarded July 2019 | Score: 91.15%</p>
-                </div>
-                <div class="border-l-4 border-cyan-500 pl-4">
-                    <h3 class="text-xl md:text-2xl font-semibold text-white">Class 12th CBSE</h3>
-                    <p class="text-slate-200">Montessori Convent Sr. Sec. School, Satnali | April 2020 – March 2021</p>
-                </div>
-                <div class="border-l-4 border-cyan-500 pl-4">
-                    <h3 class="text-xl md:text-2xl font-semibold text-white">Class 10th CBSE</h3>
-                    <p class="text-slate-200">Montessori Convent Sr. Sec. School, Satnali | April 2018 – March 2019</p>
-                </div>
-            </div>
-        </section>
+  <section id="skills">
+    <h2>Skills</h2>
+    <dl>
+      <dt>Process and quality</dt><dd>RCA, CAPA, functional defect analysis, yield monitoring, process improvement</dd>
+      <dt>Manufacturing and test</dt><dd>Smartphone assembly, PCBA troubleshooting, functional testing, FQC, OQC, log capture</dd>
+      <dt>Equipment</dt><dd>X-ray analysis, VHX digital microscope, oscilloscope, DC power supply, MES</dd>
+      <dt>Embedded</dt><dd>Embedded C, ESP32, ESP8266, AVR, PIC, UART, SPI, I2C</dd>
+      <dt>Design tools</dt><dd>PCB design, Proteus, MPLAB X, LTspice</dd>
+    </dl>
+  </section>
 
-        <!-- Technical Skills Section -->
-        <section id="skills" class="section bg-slate-800/90 text-white p-6 md:p-8 rounded-2xl shadow-2xl mb-8 hover-scale-card">
-            <h2 class="text-3xl md:text-4xl font-bold text-cyan-400 mb-4 border-b-2 border-cyan-500 pb-2">Technical Skills</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                <div class="skill-card bg-slate-700/70 p-4 rounded-lg shadow-md hover-scale-card">
-                    <h3 class="text-lg md:text-xl font-semibold text-cyan-300 mb-2">Programming</h3>
-                    <p class="text-slate-200">C, Embedded C, Assembly, Verilog</p>
-                </div>
-                <div class="skill-card bg-slate-700/70 p-4 rounded-lg shadow-md hover-scale-card">
-                    <h3 class="text-lg md:text-xl font-semibold text-cyan-300 mb-2">Microcontrollers</h3>
-                    <p class="text-slate-200">Arduino UNO, ATmega8, ESP8266, ESP32, PIC16F877A, ARM Cortex-M4, ARM7</p>
-                </div>
-                <div class="skill-card bg-slate-700/70 p-4 rounded-lg shadow-md hover-scale-card">
-                    <h3 class="text-lg md:text-xl font-semibold text-cyan-300 mb-2">Tools & IDEs</h3>
-                    <p class="text-slate-200">MPLAB X, Arduino IDE, Proteus, LTSpice, ExpressPCB, Keil, PSpice, Visual Studio</p>
-                </div>
-                <div class="skill-card bg-slate-700/70 p-4 rounded-lg shadow-md hover-scale-card">
-                    <h3 class="text-lg md:text-xl font-semibold text-cyan-300 mb-2">Concepts</h3>
-                    <p class="text-slate-200">Embedded Systems, IoT, PCB Design, Circuit Design, Signal Processing, UART, SPI, I2C</p>
-                </div>
-                <div class="skill-card bg-slate-700/70 p-4 rounded-lg shadow-md hover-scale-card">
-                    <h3 class="text-lg md:text-xl font-semibold text-cyan-300 mb-2">Soft Skills</h3>
-                    <p class="text-slate-200">Technical presentation, Teamwork, Documentation</p>
-                </div>
-            </div>
-        </section>
+  <section id="education">
+    <h2>Education and training</h2>
+    <div class="two">
+      <div>
+        <h3>B.Tech, Electronics &amp; Communication Engineering</h3>
+        <p class="meta">Guru Jambheshwar University of Science &amp; Technology, Hisar. 2022 to 2026, 80.70%</p>
+        <h3>Class XII and X</h3>
+        <p class="meta">Montessori Convent Sr. Sec. School, Satnali. 87.6% (2021) and 84.4% (2019)</p>
+      </div>
+      <div>
+        <h3>Certificates</h3>
+        <ul>
+          <li>AVR Microcontroller, Sofcon India, 2024</li>
+          <li>Embedded Systems, Pantech AI, 2024</li>
+          <li>Arduino &amp; Embedded Systems, Internshala, 2024</li>
+          <li>HS-CIT</li>
+        </ul>
+        <h3 style="margin-top:22px">Leadership</h3>
+        <ul>
+          <li>Head Coordinator, RISE, GJUS&amp;T, 2024 to 2025</li>
+          <li>Founder, Paper Curls educational platform, 2023</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
 
-        <!-- Projects Section -->
-        <section id="projects" class="section bg-slate-800/90 text-white p-6 md:p-8 rounded-2xl shadow-2xl mb-8">
-            <h2 class="text-3xl md:text-4xl font-bold text-cyan-400 mb-4 border-b-2 border-cyan-500 pb-2">Projects</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                <div class="project-card bg-slate-700/70 p-4 rounded-lg shadow-md hover-scale-card">
-                    <h3 class="text-lg md:text-xl font-semibold text-cyan-300 mb-2">Health Monitoring System using ESP32 & Firebase</h3>
-                    <p class="text-slate-200">Engineered a real-time health monitoring prototype leveraging ESP32 & Firebase, which was tested with 5 beta users, while also decreasing data synchronisation latency to below 2 seconds.</p>
-                </div>
-                <div class="project-card bg-slate-700/70 p-4 rounded-lg shadow-md hover-scale-card">
-                    <h3 class="text-lg md:text-xl font-semibold text-cyan-300 mb-2">Home Automation System using ESP8266 & Blynk</h3>
-                    <p class="text-slate-200">Modelled a Wi-Fi-based automation system to control 4 household appliances via smartphone using the Blynk app and ESP8266.</p>
-                </div>
-                <div class="project-card bg-slate-700/70 p-4 rounded-lg shadow-md hover-scale-card">
-                    <h3 class="text-lg md:text-xl font-semibold text-cyan-300 mb-2">Smart Notice Board using ESP32 & Firebase</h3>
-                    <p class="text-slate-200">Developed a cloud-enabled notice board with real-time updates accessible worldwide, enabling remote posting of notices.</p>
-                </div>
-                <div class="project-card bg-slate-700/70 p-4 rounded-lg shadow-md hover-scale-card">
-                    <h3 class="text-lg md:text-xl font-semibold text-cyan-300 mb-2">Temperature Monitoring System with ThinkSpeak</h3>
-                    <p class="text-slate-200">Built a real-time temperature logger using a DHT11 sensor and ThinkSpeak, updating data every 15 seconds for continuous monitoring.</p>
-                </div>
-                <div class="project-card bg-slate-700/70 p-4 rounded-lg shadow-md hover-scale-card">
-                    <h3 class="text-lg md:text-xl font-semibold text-cyan-300 mb-2">UART Communication Between Two ESP8266 Modules</h3>
-                    <p class="text-slate-200">Implemented reliable UART communication with 9600 baud rates between 2 ESP8266 modules to exchange sensor data.</p>
-                </div>
-                <div class="project-card bg-slate-700/70 p-4 rounded-lg shadow-md hover-scale-card">
-                    <h3 class="text-lg md:text-xl font-semibold text-cyan-300 mb-2">Weather Monitoring with Arduino Uno</h3>
-                    <p class="text-slate-200">Integrated 3 environmental sensors (DHT11, LDR, BMP180) to display temperature, light, and pressure with ±2°C accuracy.</p>
-                </div>
-                <div class="project-card bg-slate-700/70 p-4 rounded-lg shadow-md hover-scale-card">
-                    <h3 class="text-lg md:text-xl font-semibold text-cyan-300 mb-2">RFID-Based Automatic Attendance System with PLX-DAQ</h3>
-                    <p class="text-slate-200">Automated attendance logging for 30+ users using RFID and PLX-DAQ Excel.</p>
-                </div>
-                <div class="project-card bg-slate-700/70 p-4 rounded-lg shadow-md hover-scale-card">
-                    <h3 class="text-lg md:text-xl font-semibold text-cyan-300 mb-2">AC to DC Power Supply – PCB Design</h3>
-                    <p class="text-slate-200">Designed and fabricated a PCB-based 220V AC to 5V DC converter, achieving stable output with <2% ripple.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Achievements Section -->
-        <section id="achievements" class="section bg-slate-800/90 text-white p-6 md:p-8 rounded-2xl shadow-2xl mb-8 hover-scale-card">
-            <h2 class="text-3xl md:text-4xl font-bold text-cyan-400 mb-4 border-b-2 border-cyan-500 pb-2">Patents & Research Papers</h2>
-            <div class="space-y-6">
-                <div class="border-l-4 border-cyan-500 pl-4">
-                    <h3 class="text-xl md:text-2xl font-semibold text-white mb-2">Patent – Published in Indian Patent Journal (Issue 38/2025)</h3>
-                    <p class="text-slate-200 mb-1"><strong>Title:</strong> Semiconductor Integrated Circuit Layout Design Embodied in a Microcontroller-Based Embedded System for Home Automation.</p>
-                    <p class="text-slate-200 mb-1"><strong>Inventors:</strong> Vinit Sharma, Sahil Kumar, Dr Sardul Singh Dhayal, Mrs. Suman Dahiya</p>
-                    <p class="text-slate-200"><strong>Status:</strong> Published in the Official Journal of The Patent Office, India</p>
-                </div>
-                <div class="border-l-4 border-cyan-500 pl-4">
-                    <h3 class="text-xl md:text-2xl font-semibold text-white mb-2">Conference Paper (Accepted – Oct 2025)</h3>
-                    <p class="text-slate-200 mb-1"><strong>Title:</strong> IoT-Based Portable Health Monitoring System Using ESP32 with Firebase Integration</p>
-                    <p class="text-slate-200 mb-1"><strong>Conference:</strong> TEMSMET NIT DELHI, 8th October 2025 to 10th October 2025</p>
-                    <p class="text-slate-200"><strong>Status:</strong> Accepted for presentation (Proceedings under process)</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Trainings Section -->
-        <section id="trainings" class="section bg-slate-800/90 text-white p-6 md:p-8 rounded-2xl shadow-2xl mb-8 hover-scale-card">
-            <h2 class="text-3xl md:text-4xl font-bold text-cyan-400 mb-4 border-b-2 border-cyan-500 pb-2">Trainings</h2>
-            <div class="space-y-6">
-                <div class="border-l-4 border-cyan-500 pl-4">
-                    <h3 class="text-lg md:text-xl font-semibold text-white">IoT Internship – Health Monitoring Project</h3>
-                    <p class="text-slate-200">NIT Delhi | October 2025</p>
-                    <p class="text-slate-200 mt-1">Developed a real-time health monitoring system using ESP32 & Firebase, enabling 24x7 cloud-based logging of 3 vital parameters.</p>
-                </div>
-                <div class="border-l-4 border-cyan-500 pl-4">
-                    <h3 class="text-lg md:text-xl font-semibold text-white">Embedded System Design with ATmega8</h3>
-                    <p class="text-slate-200">Sofkon India Pvt. Ltd, New Delhi | June – August 2024</p>
-                    <p class="text-slate-200 mt-1">Completed 40+ hours of ATmega8 training with Proteus & MPLAB X, designing 3+ embedded mini-projects.</p>
-                </div>
-                <div class="border-l-4 border-cyan-500 pl-4">
-                    <h3 class="text-lg md:text-xl font-semibold text-white">Embedded Systems Fundamentals</h3>
-                    <p class="text-slate-200">Pantech AI, Online | March – April 2024</p>
-                    <p class="text-slate-200 mt-1">Interfaced PIC, ARM Cortex, and ESP8266 microcontrollers through 5+ practical circuits.</p>
-                </div>
-                <div class="border-l-4 border-cyan-500 pl-4">
-                    <h3 class="text-lg md:text-xl font-semibold text-white">Arduino and Arduino IDE</h3>
-                    <p class="text-slate-200">Internshala | February – March 2024</p>
-                    <p class="text-slate-200 mt-1">Built 3+ real-time automation projects using Arduino UNO and sensors.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Certifications Section -->
-        <section id="certifications" class="section bg-slate-800/90 text-white p-6 md:p-8 rounded-2xl shadow-2xl mb-8 hover-scale-card">
-            <h2 class="text-3xl md:text-4xl font-bold text-cyan-400 mb-4 border-b-2 border-cyan-500 pb-2">Certifications</h2>
-            <ul class="list-disc list-inside text-base md:text-lg text-slate-200 space-y-2 pl-4">
-                <li>HS-CIT (Haryana State Certificate in Information Technology)</li>
-                <li>Embedded System Design (Sofkon India Pvt. Ltd)</li>
-                <li>Embedded Systems (Pantech AI)</li>
-                <li>Arduino & Embedded Systems (Internshala)</li>
-            </ul>
-        </section>
-
-        <!-- Activities & Workshops Section -->
-        <section id="activities" class="section bg-slate-800/90 text-white p-6 md:p-8 rounded-2xl shadow-2xl mb-8 hover-scale-card">
-            <h2 class="text-3xl md:text-4xl font-bold text-cyan-400 mb-4 border-b-2 border-cyan-500 pb-2">Activities & Workshops</h2>
-            <ul class="list-disc list-inside text-base md:text-lg text-slate-200 space-y-2 pl-4">
-                <li>EV Workshop Participant – Autokriti, NIT Kurukshetra, October 2025</li>
-                <li>IoT Workshop Participant – GJUS&T, March 2025</li>
-                <li>Project Exhibition Participant – GJUS&T, September 2024</li>
-                <li>Anti-Ragging Awareness Event Volunteer – GJUS&T, October 2024</li>
-                <li>Founder & Manager – Paper Curls (Educational Platform), July 2023</li>
-            </ul>
-        </section>
-
-        <!-- Languages Section -->
-        <section id="languages" class="section bg-slate-800/90 text-white p-6 md:p-8 rounded-2xl shadow-2xl mb-8 hover-scale-card">
-            <h2 class="text-3xl md:text-4xl font-bold text-cyan-400 mb-4 border-b-2 border-cyan-500 pb-2">Languages</h2>
-            <ul class="list-disc list-inside text-base md:text-lg text-slate-200 space-y-2 pl-4">
-                <li>Hindi: Native</li>
-                <li>English: Working Proficiency</li>
-            </ul>
-        </section>
-    </main>
-
-    <!-- Footer Section -->
-    <footer class="text-center text-slate-400 py-8 px-4 bg-slate-900/95 shadow-inner">
-        <p class="text-sm md:text-base">© 2025 Vinit Sharma. All rights reserved.</p>
-    </footer>
-
-    <script>
-        // Scroll animation for sections
-        document.addEventListener('DOMContentLoaded', () => {
-            const sections = document.querySelectorAll('.section');
-            const observerOptions = {
-                root: null,
-                rootMargin: '0px',
-                threshold: 0.1
-            };
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.style.opacity = '1';
-                        entry.target.style.transform = 'translateY(0)';
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, observerOptions);
-            sections.forEach(section => observer.observe(section));
-        });
-    </script>
+<footer><div class="wrap">
+  <p>To talk about a role or a project, write to <a href="mailto:sharmavinitstnl@gmail.com">sharmavinitstnl@gmail.com</a>.</p>
+</div></footer>
 </body>
 </html>
